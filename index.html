@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="unahclass">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>unahclass</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Script para bloquear PC -->
+  <script>
+    // Detecta si el usuario es móvil
+    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
+
+    if (!isMobile) {
+      // Si no es móvil, muestra mensaje y no carga Flutter
+      document.addEventListener("DOMContentLoaded", function() {
+        document.body.innerHTML = `
+          <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px;">
+            <h2>Esta app solo funciona en dispositivos móviles 📱</h2>
+            <p>Abre este enlace desde tu teléfono Android o iOS.</p>
+          </div>
+        `;
+      });
+    }
+  </script>
+</head>
+<body>
+  <!-- Solo se cargará si es móvil -->
+  <script>
+    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
+    if (isMobile) {
+      // Carga Flutter
+      const script = document.createElement("script");
+      script.src = "flutter_bootstrap.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>
+
